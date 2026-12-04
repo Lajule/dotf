@@ -6,11 +6,10 @@ eval "$(zoxide init bash)"
 export EDITOR='emacs -nw'
 export BAT_THEME='ansi'
 export MANPAGER='bat -plman'
+export PATH="$PATH:$HOME/.local/bin"
 
-alias bat='batcat'
 alias cat='bat --paging=never'
 alias cd='zd'
-alias fd='fdfind'
 alias ls='eza -lh --group-directories-first --icons=auto'
 alias lsa='ls -a'
 alias lt='eza --tree --level=2 --long --icons --git'
