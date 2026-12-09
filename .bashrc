@@ -1,3 +1,4 @@
+eval "$(fzf --bash)"
 eval "$(mise activate bash)"
 eval "$(starship init bash --print-full-init)"
 eval "$(try init ~/Work/tries)"
