@@ -145,6 +145,15 @@ extract() {
 	esac
 }
 
+kff() {
+	mapfile -t processes < <(ps -efa --no-header | fzf -m)
+
+	for process in "${processes[@]}"; do
+		read -r -d ' ' -a columns <<< "${process}"
+		kill -9 "${columns[1]}" || return 1
+	done
+}
+
 tabs() {
 	local script
 
