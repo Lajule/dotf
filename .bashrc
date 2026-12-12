@@ -28,7 +28,7 @@ www() { (cd "${2:-${PWD}}" && python -m 'http.server' "${1:-8080}"); }
 convert2() {
 	local script
 
-	while [[ "$1" = -* ]]; do
+	while [[ $1 = -* ]]; do
 		case "$1" in
 			-u | --unix) script='s/\r//' ;;
 			-d | --dos) script='s/$/\r/' ;;
@@ -54,7 +54,7 @@ crpt() {
 	declare -a options
 	options+=('aes-256-cbc')
 
-	while [[ "$1" = -* ]]; do
+	while [[ $1 = -* ]]; do
 		case "$1" in
 			-r | --rm) rm='yes' ;;
 			-d | --decrypt) options+=('-d') ;;
@@ -68,7 +68,7 @@ crpt() {
 		return 1
 	fi
 
-	if [[ "$1" == "$2" ]]; then
+	if [[ $1 == "$2" ]]; then
 		echo 'Source and destination file names are the same' >&2
 		return 1
 	fi
@@ -91,7 +91,7 @@ crpt() {
 }
 
 dice() {
-	[[ "$1" =~ ([0-9]+)d([0-9]+)((\+|-)([0-9]+|-[0-9]+))? ]]
+	[[ $1 =~ ([0-9]+)d([0-9]+)((\+|-)([0-9]+|-[0-9]+))? ]]
 	if (( ${#BASH_REMATCH[@]} >= 3 )); then
  		local -i random
 		random=$(( 1 + RANDOM % BASH_REMATCH[2] ))
@@ -151,7 +151,7 @@ tabs() {
 	local spaces
 	spaces='    '
 
-	while [[ "$1" = -* ]]; do
+	while [[ $1 = -* ]]; do
 		case "$1" in
 			-2) spaces='  ' ;;
 			-4) spaces='    ' ;;
