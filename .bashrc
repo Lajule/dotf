@@ -17,16 +17,17 @@ alias lt='eza --tree --level=2 --long --icons --git'
 alias lta='lt -a'
 alias timestamp='date "+%s"'
 alias size='du -sh'
+alias uuid='cat /proc/sys/kernel/random/uuid'
 
 chall() { chgrp "$@" && chown "$@"; }
 e() { if (( $# == 0 )); then emacs -nw . ; else emacs -nw "$@"; fi; }
 eff() { mapfile -t files < <(fzf -m); emacs -nw "${files[@]}"; }
 rm~() { fd -H '.*~' -tf -X rm -i; }
-uuid() { cat /proc/sys/kernel/random/uuid; }
+sync() { rsync -a "$1/" "$2"; while inotifywait -r -q -e modify,create,delete,move "$1"; do rsync -a "$1/" "$2"; done; }
 www() { (cd "${2:-${PWD}}" && python -m 'http.server' "${1:-8080}"); }
 
 convert2() {
-	local script
+	local script='s/\r//'
 
 	while [[ $1 = -* ]]; do
 		case "$1" in
@@ -36,10 +37,6 @@ convert2() {
 		esac
 		shift
 	done
-
-	if [[ -z "${script}" ]]; then
-		script='s/\r//'
-	fi
 
 	if (( $# == 0 )); then
 		sed "${script}"
@@ -91,12 +88,12 @@ crpt() {
 }
 
 dice() {
-	[[ $1 =~ ([0-9]+)d([0-9]+)((\+|-)([0-9]+|-[0-9]+))? ]]
+	[[ $1 =~ ^([0-9]+)d([0-9]+)((\+|-)([0-9]+))?$ ]]
 	if (( ${#BASH_REMATCH[@]} >= 3 )); then
- 		local -i random
-		random=$(( 1 + RANDOM % BASH_REMATCH[2] ))
-		local -i result
-		result=$(( BASH_REMATCH[1] * random ))
+		local -i result=0
+		for (( i = 0; i < BASH_REMATCH[1]; i++ )); do
+			(( result += 1 + RANDOM % BASH_REMATCH[2] ))
+		done
 
 		if (( ${#BASH_REMATCH[@]} == 6 )); then
 			case "${BASH_REMATCH[4]}" in
