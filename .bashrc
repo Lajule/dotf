@@ -19,13 +19,6 @@ alias timestamp='date "+%s"'
 alias size='du -sh'
 alias uuid='cat /proc/sys/kernel/random/uuid'
 
-chall() { chgrp "$@" && chown "$@"; }
-e() { if (( $# == 0 )); then emacs -nw . ; else emacs -nw "$@"; fi; }
-eff() { mapfile -t files < <(fzf -m); emacs -nw "${files[@]}"; }
-rm~() { fd -H '.*~' -tf -X rm -i; }
-sync() { rsync -a "$1/" "$2"; while inotifywait -r -q -e modify,create,delete,move "$1"; do rsync -a "$1/" "$2"; done; }
-www() { (cd "${2:-${PWD}}" && python -m 'http.server' "${1:-8080}"); }
-
 convert2() {
 	local script='s/\r//'
 
@@ -90,6 +83,7 @@ crpt() {
 dice() {
 	[[ $1 =~ ^([0-9]+)d([0-9]+)((\+|-)([0-9]+))?$ ]]
 	if (( ${#BASH_REMATCH[@]} >= 3 )); then
+		local -i i
 		local -i result=0
 		for (( i = 0; i < BASH_REMATCH[1]; i++ )); do
 			(( result += 1 + RANDOM % BASH_REMATCH[2] ))
@@ -124,6 +118,19 @@ dl3() {
 	curl -o "${2##*/}" -H "Host:$1" -H "Date:${utc}" -H "Authorization:AWS $3:${password}" "$1/$2"
 }
 
+e() {
+	if (( $# == 0 )); then
+		emacs -nw .
+	else
+		emacs -nw "$@"
+	fi
+}
+
+eff() {
+	mapfile -t files < <(fzf -m)
+	emacs -nw "${files[@]}"
+}
+
 extract() {
 	local archive
 	archive="${1:-tarball.tar.gz}"
@@ -140,6 +147,17 @@ extract() {
 		*.tar) tar xf "${archive}" ;;
  		*) echo 'Unknown extension' >&2; return 1 ;;
 	esac
+}
+
+rm~() {
+	fd -H '.*~' -tf -X rm -i
+}
+
+sync() {
+	rsync -a "$1/" "$2"
+	while inotifywait -r -q -e modify,create,delete,move "$1"; do
+		rsync -a "$1/" "$2"
+	done
 }
 
 tabs() {
@@ -168,4 +186,8 @@ tabs() {
 	else
 		sed -i "${script}" "$@"
 	fi
+}
+
+www() {
+	(cd "${2:-.}" && python -m 'http.server' "${1:-8080}")
 }
