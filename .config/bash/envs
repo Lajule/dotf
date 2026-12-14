@@ -1,0 +1,4 @@
+export EDITOR='emacs -nw'
+export BAT_THEME='ansi'
+export MANPAGER='bat -plman'
+export PATH="$PATH:$HOME/.local/bin"
