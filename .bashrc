@@ -82,9 +82,10 @@ crpt() {
 
 dice() {
 	[[ $1 =~ ^([0-9]+)d([0-9]+)((\+|-)([0-9]+))?$ ]]
-	if (( ${#BASH_REMATCH[@]} >= 3 )); then
-		local -i i
+	if (( ${#BASH_REMATCH[@]} >= 3 )) && (( BASH_REMATCH[2] != 0 )); then
 		local -i result=0
+
+		local -i i
 		for (( i = 0; i < BASH_REMATCH[1]; i++ )); do
 			(( result += 1 + RANDOM % BASH_REMATCH[2] ))
 		done
@@ -109,12 +110,8 @@ dl3() {
 		return 1
 	fi
 
-	local utc
-	utc="$(date -R --utc)"
-
-	local password
-	password="$(printf "GET\n\n\n%s\n/%s" "${utc}" "$2" | openssl sha1 -hmac "$4" -binary | base64)"
-
+	local utc="$(date -R --utc)"
+	local password="$(printf "GET\n\n\n%s\n/%s" "${utc}" "$2" | openssl sha1 -hmac "$4" -binary | base64)"
 	curl -o "${2##*/}" -H "Host:$1" -H "Date:${utc}" -H "Authorization:AWS $3:${password}" "$1/$2"
 }
 
@@ -132,8 +129,7 @@ eff() {
 }
 
 extract() {
-	local archive
-	archive="${1:-tarball.tar.gz}"
+	local archive="${1:-tarball.tar.gz}"
 	case "${archive}" in
 		*.tar.bz2 | *.tbz2) tar xjf "${archive}" ;;
 		*.tar.gz | *.tgz) tar xzf "${archive}" ;;
@@ -162,9 +158,7 @@ sync() {
 
 tabs() {
 	local script
-
-	local spaces
-	spaces='    '
+	local spaces='    '
 
 	while [[ $1 = -* ]]; do
 		case "$1" in
