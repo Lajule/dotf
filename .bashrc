@@ -84,31 +84,31 @@ dice() {
 	if [[ ! $1 =~ ^([0-9]+)d([0-9]+)(([+-])([0-9]+))?$ ]]; then
 		echo 'Invalid dice' >&2
 		return 1
-    fi
+	fi
 
-    local -i count=$(( 10#${BASH_REMATCH[1]} ))
-    local -i sides=$(( 10#${BASH_REMATCH[2]} ))
-    local sign="${BASH_REMATCH[4]}"
-    local -i mod=$(( 10#${BASH_REMATCH[5]:-0} ))
+	local -i count=$(( 10#${BASH_REMATCH[1]} ))
+	local -i sides=$(( 10#${BASH_REMATCH[2]} ))
+	local sign="${BASH_REMATCH[4]}"
+	local -i mod=$(( 10#${BASH_REMATCH[5]:-0} ))
 
-    if (( count == 0 || sides == 0 )); then
+	if (( count == 0 || sides == 0 )); then
 		echo 'Invalid dice' >&2
 		return 1
-    fi
+	fi
 
-    local -i result=0
+	local -i result=0
 
-    local -i i
-    for (( i = 0; i < count; i++ )); do
-        (( result += 1 + RANDOM % sides ))
-    done
+	local -i i
+	for (( i = 0; i < count; i++ )); do
+		(( result += 1 + RANDOM % sides ))
+	done
 
-    case "${sign}" in
-        +) (( result += mod )) ;;
-        -) (( result -= mod )) ;;
-    esac
+	case "${sign}" in
+		+) (( result += mod )) ;;
+		-) (( result -= mod )) ;;
+	esac
 
-    echo "${result}"
+	echo "${result}"
 }
 
 dl3() {
