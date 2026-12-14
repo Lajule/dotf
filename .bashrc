@@ -81,27 +81,34 @@ crpt() {
 }
 
 dice() {
-	[[ $1 =~ ^([0-9]+)d([0-9]+)((\+|-)([0-9]+))?$ ]]
-	if (( ${#BASH_REMATCH[@]} >= 3 )) && (( BASH_REMATCH[2] != 0 )); then
-		local -i result=0
-
-		local -i i
-		for (( i = 0; i < BASH_REMATCH[1]; i++ )); do
-			(( result += 1 + RANDOM % BASH_REMATCH[2] ))
-		done
-
-		if (( ${#BASH_REMATCH[@]} == 6 )); then
-			case "${BASH_REMATCH[4]}" in
-				+) (( result += BASH_REMATCH[5] )) ;;
-				-) (( result -= BASH_REMATCH[5] )) ;;
-			esac
-		fi
-
-		echo "${result}"
-	else
+	if [[ ! $1 =~ ^([0-9]+)d([0-9]+)(([+-])([0-9]+))?$ ]]; then
 		echo 'Invalid dice' >&2
 		return 1
-	fi
+    fi
+
+    local -i count=$(( 10#${BASH_REMATCH[1]} ))
+    local -i sides=$(( 10#${BASH_REMATCH[2]} ))
+    local sign="${BASH_REMATCH[4]}"
+    local -i mod=$(( 10#${BASH_REMATCH[5]:-0} ))
+
+    if (( count == 0 || sides == 0 )); then
+		echo 'Invalid dice' >&2
+		return 1
+    fi
+
+    local -i result=0
+
+    local -i i
+    for (( i = 0; i < count; i++ )); do
+        (( result += 1 + RANDOM % sides ))
+    done
+
+    case "${sign}" in
+        +) (( result += mod )) ;;
+        -) (( result -= mod )) ;;
+    esac
+
+    echo "${result}"
 }
 
 dl3() {
