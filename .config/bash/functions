@@ -49,12 +49,12 @@ crpt() {
 	options+=('-out')
 	options+=("$2")
 
-	if [[ -n "${CRPT_PASSWORD}" ]]; then
+	if [[ -n ${CRPT_PASSWORD} ]]; then
 		options+=('-pass')
 		options+=('env:CRPT_PASSWORD')
 	fi
 
-	if openssl "${options[@]}" && [[ -n "${rm}" ]]; then
+	if openssl "${options[@]}" && [[ -n ${rm} ]]; then
 		rm -f "$1"
 	fi
 }
@@ -157,7 +157,7 @@ tabs() {
 		shift
 	done
 
-	if [[ -z "${script}" ]]; then
+	if [[ -z ${script} ]]; then
 		script="s/${spaces}/\t/"
 	fi
 
