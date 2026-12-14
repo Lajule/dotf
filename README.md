@@ -1,6 +1,6 @@
 # dotf
 
-## install
+## Install
 
 ### apt
 
