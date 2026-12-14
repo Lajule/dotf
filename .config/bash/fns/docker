@@ -5,7 +5,7 @@ dlogs() {
 		docker logs --follow "$1"
 	else
 		local container=$(docker ps --format '{{.Names}}' | fzf -1)
-		if [[ -n "${container}" ]]; then
+		if [[ -n ${container} ]]; then
 			docker logs --follow "${container}"
 		fi
 	fi
