@@ -131,10 +131,6 @@ extract() {
 	esac
 }
 
-rm~() {
-	fd -H '.*~' -tf -X rm -i
-}
-
 sync() {
 	rsync -a "$1/" "$2"
 	while inotifywait -r -q -e modify,create,delete,move "$1"; do
