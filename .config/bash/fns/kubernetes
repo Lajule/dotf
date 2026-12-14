@@ -11,7 +11,7 @@ klogs() {
 		kubectl logs --follow --all-containers=true "$1"
 	else
 		local pod=$(kubectl get pods --show-labels | fzf -1)
-		if [[ -n "${pod}" ]]; then
+		if [[ -n ${pod} ]]; then
 			kubectl logs --follow --all-containers=true "${pod}"
 		fi
 	fi
