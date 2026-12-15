@@ -12,10 +12,13 @@ dlogs() {
 }
 
 drm() {
+	declare -a images
 	local fmt='{{.Repository}} {{.Tag}} {{.ID}} {{.Size}}'
-
 	mapfile -t images < <(docker images --format "${fmt}" | column -t | fzf -m)
+
+	local image
 	for image in "${images[@]}"; do
+		local _repository _tag id _size
 		read -r _repository _tag id _size <<< "${image}"
 		docker image rm -f "${id}" || return 1
 	done
@@ -25,6 +28,7 @@ dstop() {
 	if (( $# > 0 )); then
 		docker stop "$@"
 	else
+		declare -a names
 		mapfile -t names < <(docker ps --format '{{.Names}}')
 		if (( ${#names[@]} > 0 )); then
 			docker stop "${names[@]}"

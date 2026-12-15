@@ -10,9 +10,11 @@ klogs() {
 	if (( $# > 0 )); then
 		kubectl logs --follow --all-containers=true "$1"
 	else
-		local pod=$(kubectl get pods --show-labels | fzf -1)
+		local pod=$(kubectl get pods --no-headers --show-labels | fzf -1)
 		if [[ -n ${pod} ]]; then
-			kubectl logs --follow --all-containers=true "${pod}"
+			local name _rest
+			read -r name _rest <<< "${pod}"
+			kubectl logs --follow --all-containers=true "${name}"
 		fi
 	fi
 }
