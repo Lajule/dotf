@@ -1,0 +1,86 @@
+convert2() {
+	local script='s/\r//'
+
+	while [[ $1 = -* ]]; do
+		case "$1" in
+			-u | --unix) script='s/\r//' ;;
+			-d | --dos) script='s/$/\r/' ;;
+			*) echo 'Unknown format' >&2; return 1 ;;
+		esac
+		shift
+	done
+
+	if (( $# == 0 )); then
+		sed "${script}"
+	else
+		sed -i "${script}" "$@"
+	fi
+}
+
+crpt() {
+	local rm
+
+	declare -a options
+	options+=('aes-256-cbc')
+
+	while [[ $1 = -* ]]; do
+		case "$1" in
+			-r | --rm) rm='yes' ;;
+			-d | --decrypt) options+=('-d') ;;
+			*) echo 'Unknown option' >&2; return 1 ;;
+		esac
+		shift
+	done
+
+	if (( $# < 2 )); then
+		echo 'Missing arguments' >&2
+		return 1
+	fi
+
+	if [[ $1 == "$2" ]]; then
+		echo 'Source and destination file names are the same' >&2
+		return 1
+	fi
+
+	options+=('-salt')
+	options+=('-pbkdf2')
+	options+=('-in')
+	options+=("$1")
+	options+=('-out')
+	options+=("$2")
+
+	if [[ -n ${CRPT_PASSWORD} ]]; then
+		options+=('-pass')
+		options+=('env:CRPT_PASSWORD')
+	fi
+
+	if openssl "${options[@]}" && [[ -n ${rm} ]]; then
+		rm -f "$1"
+	fi
+}
+
+tabs() {
+	local script
+	local spaces='    '
+
+	while [[ $1 = -* ]]; do
+		case "$1" in
+			-2) spaces='  ' ;;
+			-4) spaces='    ' ;;
+			-t) script="s/${spaces}/\t/" ;;
+			-s) script="s/\t/${spaces}/" ;;
+			*) echo 'Unknown format' >&2; return 1 ;;
+		esac
+		shift
+	done
+
+	if [[ -z ${script} ]]; then
+		script="s/${spaces}/\t/"
+	fi
+
+	if (( $# == 0 )); then
+		sed "${script}"
+	else
+		sed -i "${script}" "$@"
+	fi
+}

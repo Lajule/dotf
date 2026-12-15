@@ -1,0 +1,12 @@
+e() {
+	if (( $# == 0 )); then
+		emacs -nw .
+	else
+		emacs -nw "$@"
+	fi
+}
+
+eff() {
+	mapfile -t files < <(fzf -m)
+	emacs -nw "${files[@]}"
+}

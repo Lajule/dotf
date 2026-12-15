@@ -1,0 +1,16 @@
+extract() {
+	local archive="${1:-tarball.tar.gz}"
+	case "${archive}" in
+		*.tar.bz2 | *.tbz2) tar xjf "${archive}" ;;
+		*.tar.gz | *.tgz) tar xzf "${archive}" ;;
+		*.tar.Z) tar xZf "${archive}" ;;
+		*.bz2) bunzip2 "${archive}" ;;
+		*.gz) gunzip "${archive}" ;;
+		*.Z) uncompress "${archive}" ;;
+		*.zip) unzip "${archive}" ;;
+		*.rar) unrar x "${archive}" ;;
+		*.7z) 7z x "${archive}" ;;
+		*.tar) tar xf "${archive}" ;;
+ 		*) echo 'Unknown extension' >&2; return 1 ;;
+	esac
+}

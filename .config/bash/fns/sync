@@ -1,0 +1,6 @@
+sync() {
+	rsync -a "$1/" "$2"
+	while inotifywait -r -q -e modify,create,delete,move "$1"; do
+		rsync -a "$1/" "$2"
+	done
+}
