@@ -77,7 +77,7 @@ dice() {
 		-) (( result -= ${BASH_REMATCH[5]} )) ;;
 	esac
 
-	printf "${2:-'%d\n'}" "${result}"
+	printf "${2:-%d\n}" "${result}"
 }
 
 dl3() {
