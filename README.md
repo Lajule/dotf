@@ -9,7 +9,7 @@
 | `zoxide` | [ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide) | A smarter `cd` command that learns your most frequently visited directories. |
 | `ripgrep` | [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) | An extremely fast recursive search tool that respects `.gitignore` rules. |
 | `fd` | [sharkdp/fd](https://github.com/sharkdp/fd) | A simple, fast, and user-friendly alternative to the traditional `find` command. |
-| `try` | [hidden-salmon/awesome-cli](https://github.com/hidden-salmon/awesome-cli) | A command-line utility for experimenting with commands in an isolated environment. |
+| `try` | [tobi/try-cli](https://github.com/tobi/try-cli) | try - fresh directories for every vibe. Your experiments deserve a home. |
 | `fastfetch` | [fastfetch-cli/fastfetch](https://github.com/fastfetch-cli/fastfetch) | A fast system information tool that displays OS, hardware, and software details in the terminal. |
 | `lazygit` | [jesseduffield/lazygit](https://github.com/jesseduffield/lazygit) | A simple terminal UI for managing Git repositories, commits, branches, and staging. |
 | `lazydocker` | [jesseduffield/lazydocker](https://github.com/jesseduffield/lazydocker) | A terminal UI for managing Docker containers, images, volumes, and services. |
