@@ -2,24 +2,23 @@ alias dps='docker ps'
 
 dlogs() {
 	if (( $# > 0 )); then
-		docker logs --follow "$1"
+		docker logs -f "$1"
 	else
 		local container=$(docker ps --format '{{.Names}}' | fzf -1)
 		if [[ -n ${container} ]]; then
-			docker logs --follow "${container}"
+			docker logs -f "${container}"
 		fi
 	fi
 }
 
 drm() {
 	declare -a images
-	local fmt='{{.Repository}} {{.Tag}} {{.ID}} {{.Size}}'
-	mapfile -t images < <(docker images --format "${fmt}" | column -t | fzf -m)
+	mapfile -t images < <(docker images --format '{{.ID}} {{.Repository}}:{{.Tag}} ({{.Size}})' | fzf -m)
 
 	local image
 	for image in "${images[@]}"; do
-		local _repository _tag id _size
-		read -r _repository _tag id _size <<< "${image}"
+		local id _rest
+		read -r id _rest <<< "${image}"
 		docker image rm -f "${id}" || return 1
 	done
 }
@@ -28,10 +27,10 @@ dstop() {
 	if (( $# > 0 )); then
 		docker stop "$@"
 	else
-		declare -a names
-		mapfile -t names < <(docker ps --format '{{.Names}}')
-		if (( ${#names[@]} > 0 )); then
-			docker stop "${names[@]}"
+		declare -a containers
+		mapfile -t containers < <(docker ps --format '{{.Names}}')
+		if (( ${#containers[@]} > 0 )); then
+			docker stop "${containers[@]}"
 		fi
 	fi
 }
