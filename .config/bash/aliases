@@ -3,7 +3,10 @@ alias ls='eza -lh --group-directories-first --icons=auto'
 alias lsa='ls -a'
 alias lt='eza --tree --level=2 --long --icons --git'
 alias lta='lt -a'
+e() { if (( $# == 0 )); then emacs -nw . ; else emacs -nw "$@"; fi; }
+eff() { declare -a files; mapfile -t files < <(fzf -m); emacs -nw "${files[@]}"; }
 alias erm='fd -H "~$" -tf -X rm -i'
 alias size='du -sh'
 alias timestamp='date "+%s"'
 alias uuid='cat /proc/sys/kernel/random/uuid'
+www() { (cd "${2:-.}" && python -m 'http.server' "${1:-8080}"); }
