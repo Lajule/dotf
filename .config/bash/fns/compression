@@ -1,5 +1,5 @@
 archive() {
-	local src="${1:-$PWD}"
+	local src="$(realpath -s "${1:-${PWD}}")" 
 
 	local name="${src##*/}"
 	if [[ -z ${name} ]]; then
@@ -7,7 +7,7 @@ archive() {
 		return 1
 	fi
 
-	local parent="$(dirname -- "${src}")"
+	local parent="$(dirname "${src}")"
 	local target="${PWD}/${name}.tar.gz"
 	tar --exclude="${name}/${name}.tar.gz" -czvf "$target" -C "$parent" "$name"
 }
