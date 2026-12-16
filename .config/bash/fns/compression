@@ -1,7 +1,7 @@
 archive() {
 	local src="${1:-${PWD}}"
-	local dir="$(dirname -- "${src}")"
-	local base="$(basename -- "${src}")"
+	local dir="$(dirname "${src}")"
+	local base="$(basename "${src}")"
 	tar --exclude="${base}.tar.gz" -czvf "${base}.tar.gz" -C "${dir}" "${base}"
 }
 
