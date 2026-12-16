@@ -1,6 +1,5 @@
 archive() {
-	local src="${1:-${PWD}}"
-	tar -czvf "$(basename "${src}").tar.gz" -C "$(dirname "${src}")" "${src}"
+	tar -czvf "$(basename "${1}").tar.gz" -C "$(dirname "${1}")" "$(basename "${1}")"
 }
 
 unarchive() {
