@@ -1,16 +1,25 @@
-extract() {
-	local archive="${1:-tarball.tar.gz}"
-	case "${archive}" in
-		*.tar.bz2 | *.tbz2) tar xjf "${archive}" ;;
-		*.tar.gz | *.tgz) tar xzf "${archive}" ;;
-		*.tar.Z) tar xZf "${archive}" ;;
-		*.bz2) bunzip2 "${archive}" ;;
-		*.gz) gunzip "${archive}" ;;
-		*.Z) uncompress "${archive}" ;;
-		*.zip) unzip "${archive}" ;;
-		*.rar) unrar x "${archive}" ;;
-		*.7z) 7z x "${archive}" ;;
-		*.tar) tar xf "${archive}" ;;
+archive() {
+	if (( $# > 0 )); then
+		tar -czvf "${1##*/}.tar.gz" "${1##*/}"
+	else
+		local target="${PWD##*/}.tar.gz"
+		touch "${target}" && tar --exclude="${target}" -czvf "${target}" -C .. "${PWD##*/}"
+	fi
+}
+
+unarchive() {
+	local target="${1:-tarball.tar.gz}"
+	case "${target}" in
+		*.tar.bz2 | *.tbz2) tar xjf "${target}" ;;
+		*.tar.gz | *.tgz) tar xzf "${target}" ;;
+		*.tar.Z) tar xZf "${target}" ;;
+		*.bz2) bunzip2 "${target}" ;;
+		*.gz) gunzip "${target}" ;;
+		*.Z) uncompress "${target}" ;;
+		*.zip) unzip "${target}" ;;
+		*.rar) unrar x "${target}" ;;
+		*.7z) 7z x "${target}" ;;
+		*.tar) tar xf "${target}" ;;
  		*) echo 'Unknown extension' >&2; return 1 ;;
 	esac
 }
