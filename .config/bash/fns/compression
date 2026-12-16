@@ -2,7 +2,7 @@ archive() {
 	local src="${1:-$PWD}"
 
 	local name="${src##*/}"
-	if [[ -z ${name}" ]]; then
+	if [[ -z ${name} ]]; then
 		echo "Can not archive '/'" >&2
 		return 1
 	fi
