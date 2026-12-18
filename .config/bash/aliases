@@ -6,7 +6,7 @@ alias lta='lt -a'
 e() { if (( $# == 0 )); then emacs -nw . ; else emacs -nw "$@"; fi; }
 eff() { declare -a files; mapfile -t files < <(fzf -m); emacs -nw "${files[@]}"; }
 alias erm='fd -H "~$" -tf -X rm -i'
-open() ( xdg-open "$@" >/dev/null 2>&1 & )
+alias open='xdg-open'
 alias size='du -sh'
 alias timestamp='date "+%s"'
 alias uuid='cat /proc/sys/kernel/random/uuid'
