@@ -1,3 +1,16 @@
+archive() {
+	local src="$(realpath "${1:-${PWD}}")"
+
+	if [[ ${src} == '/' ]]; then
+		echo "Can not archive '/'" >&2
+		return 1
+	fi
+
+	local dir="$(dirname "${src}")"
+	local base="$(basename "${src}")"
+	tar --exclude="${base}.tar.gz" -czvf "${base}.tar.gz" -C "${dir}" "${base}"
+}
+
 unarchive() {
 	local target="${1:-tarball.tar.gz}"
 	case "${target}" in
