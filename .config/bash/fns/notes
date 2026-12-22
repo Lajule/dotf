@@ -5,17 +5,31 @@ note() {
 	fi
 
 	if (( $# == 0)); then
-		cat "${notes}"
-	elif [[ $1 == -l ]]; then
 		nl -b a "${notes}"
 	elif [[ $1 == -c ]]; then
 		>"${notes}"
-	elif [[ $1 == -r ]]; then
-		eval printf -- '-%.0s' {1..$(tput cols)}
-		nl -b a "${notes}"
-		read -p "Type a number to remove: " line
-		sed -i ${line}d "${notes}" "${notes}"
+	elif [[ $1 == -d ]]; then
+		declare -a lines
+		mapfile -t lines < <(nl -b a "${notes}" | fzf -m)
+
+		local expr
+
+		local line
+		for line in "${lines[@]}"; do
+			local n _rest
+			read -r n _rest <<< "${line}"
+
+			if [[ -n ${expr} ]]; then
+				expr="${expr};"
+			fi
+
+			expr="${expr}${n}d"
+		done
+
+		if [[ -n ${expr} ]]; then
+			sed -i "${expr}" "${notes}"
+		fi
 	else
-		echo "$*" >>"${notes}"
+		printf '%s\n' "$*" >>"${notes}"
 	fi
 }

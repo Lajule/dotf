@@ -18,14 +18,11 @@ convert2() {
 }
 
 crpt() {
-	local rm
-
 	declare -a options
 	options+=('aes-256-cbc')
 
 	while [[ $1 = -* ]]; do
 		case "$1" in
-			-r | --rm) rm='yes' ;;
 			-d | --decrypt) options+=('-d') ;;
 			*) echo 'Unknown option' >&2; return 1 ;;
 		esac
@@ -37,7 +34,10 @@ crpt() {
 		return 1
 	fi
 
-	if [[ $1 == "$2" ]]; then
+	local src="$(realpath "$1")"
+	local dest="$(realpath "$2")"
+
+	if [[ ${src} == "${dest}" ]]; then
 		echo 'Source and destination file names are the same' >&2
 		return 1
 	fi
@@ -45,38 +45,31 @@ crpt() {
 	options+=('-salt')
 	options+=('-pbkdf2')
 	options+=('-in')
-	options+=("$1")
+	options+=("${src}")
 	options+=('-out')
-	options+=("$2")
+	options+=("${dest}")
 
 	if [[ -n ${CRPT_PASSWORD} ]]; then
 		options+=('-pass')
 		options+=('env:CRPT_PASSWORD')
 	fi
 
-	if openssl "${options[@]}" && [[ -n ${rm} ]]; then
-		rm -f "$1"
-	fi
+	openssl "${options[@]}"
 }
 
 tabs() {
-	local script
-	local spaces='    '
+	local script='s/    /\t/'
 
 	while [[ $1 = -* ]]; do
 		case "$1" in
-			-2) spaces='  ' ;;
-			-4) spaces='    ' ;;
-			-t) script="s/${spaces}/\t/" ;;
-			-s) script="s/\t/${spaces}/" ;;
+			-t2) script='s/  /\t/' ;;
+			-s2) script='s/\t/  /' ;;
+			-t4) script='s/    /\t/' ;;
+			-s4) script='s/\t/    /' ;;
 			*) echo 'Unknown format' >&2; return 1 ;;
 		esac
 		shift
 	done
-
-	if [[ -z ${script} ]]; then
-		script="s/${spaces}/\t/"
-	fi
 
 	if (( $# == 0 )); then
 		sed "${script}"
