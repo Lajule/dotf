@@ -1,0 +1,21 @@
+note() {
+	local notes="${NOTEFILE:-${HOME}/.notes}"
+	if [[ ! -f ${notes} ]]; then
+		touch "${notes}"
+	fi
+
+	if (( $# == 0)); then
+		cat "${notes}"
+	elif [[ $1 == -l ]]; then
+		nl -b a "${notes}"
+	elif [[ $1 == -c ]]; then
+		>"${notes}"
+	elif [[ $1 == -r ]]; then
+		eval printf -- '-%.0s' {1..$(tput cols)}
+		nl -b a "${notes}"
+		read -p "Type a number to remove: " line
+		sed -i ${line}d "${notes}" "${notes}"
+	else
+		echo "$*" >>"${notes}"
+	fi
+}
