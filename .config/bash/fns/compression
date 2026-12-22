@@ -1,8 +1,8 @@
 archive() {
 	local src="$(realpath "${1:-${PWD}}")"
 
-	if [[ ${src} == '/' ]]; then
-		echo "Can not archive '/'" >&2
+	if [[ ${src} == / ]]; then
+		echo "Can not archive /" >&2
 		return 1
 	fi
 
