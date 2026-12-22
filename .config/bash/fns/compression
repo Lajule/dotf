@@ -8,7 +8,8 @@ archive() {
 
 	local dir="$(dirname "${src}")"
 	local base="$(basename "${src}")"
-	tar --exclude="${base}.tar.gz" -czvf "${base}.tar.gz" -C "${dir}" "${base}"
+	local target="${base}.tar.gz"
+	tar --exclude="${target}" -czf "${target}" -C "${dir}" "${base}"
 }
 
 unarchive() {
