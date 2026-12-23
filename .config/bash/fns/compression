@@ -1,6 +1,6 @@
 archive() {
 	local src
-	if ! src="$(realpath "${1:-${PWD}}")"; then
+	if ! src="$(realpath -- "${1:-${PWD}}")"; then
 		echo "Can not resolve path" >&2
 		return 1
 	fi
