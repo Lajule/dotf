@@ -34,8 +34,17 @@ crpt() {
 		return 1
 	fi
 
-	local src="$(realpath "$1")"
-	local dest="$(realpath "$2")"
+	local src
+	if ! src="$(realpath "$1")"; then
+		echo "Can not resolve source path" >&2
+		return 1
+	fi
+
+	local dest
+	if ! dest="$(realpath "$2")"; then
+		echo "Can not resolve destination path" >&2
+		return 1
+	fi
 
 	if [[ ${src} == "${dest}" ]]; then
 		echo 'Source and destination file names are the same' >&2

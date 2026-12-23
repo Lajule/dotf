@@ -30,6 +30,6 @@ note() {
 			sed -i "${expr}" "${notes}"
 		fi
 	else
-		printf '%s\n' "$*" >>"${notes}"
+		printf '%(%Y-%m-%d %H:%M:%S)T %s\n' -1 "$*" >>"${notes}"
 	fi
 }

@@ -1,15 +1,16 @@
 archive() {
-	local src="$(realpath "${1:-${PWD}}")"
+	local src
+	if ! src="$(realpath "${1:-${PWD}}")"; then
+		echo "Can not resolve path" >&2
+		return 1
+	fi
 
 	if [[ ${src} == / ]]; then
 		echo "Can not archive /" >&2
 		return 1
 	fi
 
-	local dir="$(dirname "${src}")"
-	local base="$(basename "${src}")"
-	local target="${base}.tar.gz"
-	tar --exclude="${target}" -czf "${target}" -C "${dir}" "${base}"
+	tar -czf "${src##*/}.tar.gz" -C "${src%/*}" "${src##*/}"
 }
 
 unarchive() {
