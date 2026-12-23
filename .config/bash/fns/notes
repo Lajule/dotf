@@ -12,7 +12,7 @@ note() {
 		declare -a lines
 		mapfile -t lines < <(nl -b a "${notes}" | fzf -m)
 
-		local expr
+		local expr=''
 
 		local line
 		for line in "${lines[@]}"; do
