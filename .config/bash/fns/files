@@ -35,13 +35,13 @@ crpt() {
 	fi
 
 	local src
-	if ! src="$(realpath "$1")"; then
+	if ! src="$(realpath -- "$1")"; then
 		echo "Can not resolve source path" >&2
 		return 1
 	fi
 
 	local dest
-	if ! dest="$(realpath "$2")"; then
+	if ! dest="$(realpath -- "$2")"; then
 		echo "Can not resolve destination path" >&2
 		return 1
 	fi
