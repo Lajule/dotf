@@ -1,4 +1,4 @@
-convert2() {
+crlf() {
 	local script='s/\r//'
 
 	while [[ $1 = -* ]]; do
