@@ -1,7 +1,7 @@
 note() {
 	local notes="${NOTEFILE:-${HOME}/.notes}"
 	if [[ ! -f ${notes} ]]; then
-		touch "${notes}"
+		>"${notes}"
 	fi
 
 	if (( $# == 0)); then
