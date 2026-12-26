@@ -10,7 +10,7 @@ archive() {
 		return 1
 	fi
 
-	tar -czf "${src##*/}.tar.gz" -C "${src%/*}" "${src##*/}"
+	tar czf "${src##*/}.tar.gz" -C "${src%/*}" "${src##*/}"
 }
 
 unarchive() {
